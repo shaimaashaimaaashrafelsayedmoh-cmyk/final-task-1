@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مهامي الدراسية</title>
+<style>
+body{font-family:Arial;background:#f3e8ff;margin:0;padding:20px;text-align:center}
+h1{color:#6b21a8}
+.card{background:#fff;padding:20px;border-radius:15px;max-width:400px;margin:20px auto;box-shadow:0 4px 10px #0002}
+input{width:70%;padding:10px;border:1px solid #ddd;border-radius:8px}
+button{background:#9333ea;color:#fff;border:none;padding:10px 15px;border-radius:8px;cursor:pointer;margin:5px}
+ul{list-style:none;padding:0;text-align:right}
+li{background:#faf5ff;padding:10px;margin:8px 0;border-radius:8px;display:flex;justify-content:space-between}
+.done{text-decoration:line-through;opacity:.5}
+</style>
+</head>
+<body>
+<h1>📚 مهامي الدراسية</h1>
+<div class="card">
+<input id="taskInput" placeholder="اكتب مهمة جديدة...">
+<button onclick="addTask()">إضافة</button>
+<ul id="taskList"></ul>
+</div>
+<script>
+function addTask(){
+let input=document.getElementById('taskInput');
+if(input.value.trim()==='')return;
+let li=document.createElement('li');
+li.innerHTML='<span onclick="this.classList.toggle(\'done\')">'+input.value+'</span><button onclick="this.parentElement.remove()">حذف</button>';
+document.getElementById('taskList').appendChild(li);
+input.value='';
+}
+</script>
+</body>
+</html>
